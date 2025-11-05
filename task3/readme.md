@@ -4,35 +4,6 @@ Objective
 To design a system that captures a live audio signal from the Vbuddy microphone, stores it in memory, and reproduces a delayed version of that same signal.
 This experiment demonstrates how real-time signal capture, storage, and playback can be implemented digitally using a dual-port RAM.
 
-Principle
-
-In continuous time, a delay is a system where
-
-𝑦
-(
-𝑡
-)
-=
-𝑥
-(
-𝑡
-−
-𝜏
-)
-y(t)=x(t−τ)
-
-meaning the output is a shifted version of the input.
-
-In a digital system, we achieve this not by physically waiting but by reading older samples from a memory buffer.
-If samples arrive at a fixed rate, storing them sequentially into RAM and reading them back from an earlier address produces a controlled delay.
-
-Two mechanisms make this possible:
-
-A write pointer that always writes the newest sample.
-
-A read pointer that reads a sample from several addresses behind (the delay offset).
-
-As both pointers move forward together, the output continuously trails the input by a constant number of samples.
 
 Design Description
 
